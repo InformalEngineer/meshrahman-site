@@ -23,18 +23,18 @@ export default function SiteFooter() {
             live at{" "}
             <a
               href="https://informalengineer.com"
-              className="text-zinc-400 transition-colors hover:text-accent"
+              className="text-zinc-400 underline underline-offset-2 transition-colors hover:text-accent"
             >
               informalengineer.com
             </a>
             .
           </p>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-1">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8">
             {siteLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs text-subtle transition-colors hover:text-accent"
+                className="py-1.5 text-xs text-subtle transition-colors hover:text-accent"
               >
                 {link.label}
               </Link>
@@ -43,19 +43,19 @@ export default function SiteFooter() {
           <p className="font-mono text-xs text-subtle">
             <a
               href="https://github.com/InformalEngineer"
-              className="transition-colors hover:text-accent"
+              className="inline-block py-1.5 transition-colors hover:text-accent"
             >
               GitHub
             </a>{" "}
             ·{" "}
             <a
               href="mailto:MeshaelR@gmail.com"
-              className="transition-colors hover:text-accent"
+              className="inline-block py-1.5 transition-colors hover:text-accent"
             >
               Email
             </a>{" "}
             ·{" "}
-            <a href="/feed.xml" className="transition-colors hover:text-accent">
+            <a href="/feed.xml" className="inline-block py-1.5 transition-colors hover:text-accent">
               RSS
             </a>
           </p>
