@@ -15,6 +15,7 @@ site: https://informalengineer.com
 - [About](https://meshrahman.com/about/): the story in chapters, from Minecraft YouTube (20,000 subscribers) to megaprojects
 - [Essays](https://meshrahman.com/essays/): personal writing with real numbers, tagged money / career / adhd / experiments / builds
 - [Projects](https://meshrahman.com/projects/): current and shipped builds
+  - [Public Jobs](https://publicjobs.meshrahman.com/): a free job board that reads 189 southern Ontario public-sector career sites four times a day and links every posting back to the employer
 - [Now](https://meshrahman.com/now/): monthly snapshot
 - [Reading](https://meshrahman.com/reading/): book notes in a Western / Islamic / Eastern structure
 - [Contact](https://meshrahman.com/contact/): email, plain
