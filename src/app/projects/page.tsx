@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { HomelabDiagram, TwoSiteDiagram } from "@/components/Diagrams";
+import PublicJobsLive from "@/components/PublicJobsLive";
+import {
+  PUBLIC_JOBS_FALLBACK,
+  fetchPublicJobsSummary,
+  type PublicJobsSummary,
+} from "@/lib/publicJobs";
 
 export const metadata: Metadata = pageMeta({
   path: "/projects/",
   title: "Projects",
   description:
-    "What Mesh Rahman has built and is building: a $0 a month two-site setup, a three-node Proxmox homelab, a 2011 Toyota Sequoia, and the budget spreadsheet.",
+    "What Mesh Rahman has built and is building: a $0 a month two-site setup, a job board for Ontario public-sector work, a three-node Proxmox homelab, a 2011 Toyota Sequoia, and the budget spreadsheet.",
 });
 
 // 01-PRD F4: each card carries a live element (demo, diagram, or clip).
@@ -22,13 +28,26 @@ type Project = {
   link?: { href: string; label: string; external?: boolean };
 };
 
-const projects: Project[] = [
+const buildProjects = (jobs: PublicJobsSummary): Project[] => [
   {
     title: "The $0 a month publishing setup",
     status: "SHIPPED",
     body: "Two static sites and a redirect worker, deployed from git to Cloudflare's free tier. It replaced a $12 USD a month Ghost server that billed me for four years whether I wrote anything or not (about $790 CAD in total, a lot of it for guilt). Every old URL from the last 13 years still lands somewhere sensible.",
     visual: <TwoSiteDiagram />,
     link: { href: "/essays/zero-dollar-website/", label: "read the story" },
+  },
+  {
+    title: "Public Jobs",
+    status: "RUNNING",
+    body: "I built a job board for public-sector work in southern Ontario (anything within about five hours of Toronto). It reads 189 career sites four times a day, the cities, regions, hospitals, colleges, universities, transit, utilities and police, and it lists 89 more by link only, because their sites ask bots to stay out. Every posting links back to the employer, so you still apply on their site. It runs on the same free Cloudflare setup as this site, so it also costs $0 a month, and it has no accounts and no tracking.",
+    // Numbers are read at build time (so they are in the static HTML) and
+    // refreshed once in the browser. Not the Phase 3 homelab widget.
+    visual: <PublicJobsLive initial={jobs} />,
+    link: {
+      href: "https://publicjobs.meshrahman.com/",
+      label: "publicjobs.meshrahman.com ↗",
+      external: true,
+    },
   },
   {
     title: "Homelab: three mini PCs, one cluster",
@@ -75,7 +94,10 @@ const badgeStyles: Record<string, string> = {
   "IN PROGRESS": "border border-zinc-600 text-zinc-300",
 };
 
-export default function Projects() {
+export default async function Projects() {
+  // Runs during the static export. A failed or slow fetch falls back to the
+  // snapshot, so the build never depends on the job board being up.
+  const projects = buildProjects((await fetchPublicJobsSummary()) ?? PUBLIC_JOBS_FALLBACK);
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
