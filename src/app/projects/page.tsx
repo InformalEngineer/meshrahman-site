@@ -39,7 +39,7 @@ const buildProjects = (jobs: PublicJobsSummary): Project[] => [
   {
     title: "Public Jobs",
     status: "RUNNING",
-    body: "I built a job board for public-sector work in southern Ontario (anything within about five hours of Toronto). It reads 189 career sites four times a day, the cities, regions, hospitals, colleges, universities, transit, utilities and police, and it lists 89 more by link only, because their sites ask bots to stay out. Every posting links back to the employer, so you still apply on their site. It runs on the same free Cloudflare setup as this site, so it also costs $0 a month, and it has no accounts and no tracking.",
+    body: "I built a job board for public-sector work in the GTA and southern Ontario (anything within about five hours of Toronto, and two thirds of the jobs turn out to be in the GTA). It reads 189 career sites four times a day, the cities, regions, hospitals, colleges, universities, transit, utilities and police, and it lists 89 more by link only, because their sites ask bots to stay out. Every posting links back to the employer, so you still apply on their site. It runs on the same free Cloudflare setup as this site, so it also costs $0 a month, and it has no accounts and no tracking.",
     // Numbers are read at build time (so they are in the static HTML) and
     // refreshed once in the browser. Not the Phase 3 homelab widget.
     visual: <PublicJobsLive initial={jobs} />,

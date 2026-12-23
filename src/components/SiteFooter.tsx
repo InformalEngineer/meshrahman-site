@@ -42,6 +42,13 @@ export default function SiteFooter() {
           </nav>
           <p className="font-mono text-xs text-subtle">
             <a
+              href="https://publicjobs.meshrahman.com/"
+              className="inline-block py-1.5 transition-colors hover:text-accent"
+            >
+              Public Jobs
+            </a>{" "}
+            ·{" "}
+            <a
               href="https://github.com/InformalEngineer"
               className="inline-block py-1.5 transition-colors hover:text-accent"
             >
