@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getAllEssays } from "@/lib/essays";
 import PixelIcon from "@/components/PixelIcon";
 import PowerMeter from "@/components/PowerMeter";
+import PublicJobsLive from "@/components/PublicJobsLive";
+import { PUBLIC_JOBS_FALLBACK, fetchPublicJobsSummary } from "@/lib/publicJobs";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -45,8 +47,10 @@ const interests = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
   const essays = getAllEssays();
+  // Read at build time so the numbers are in the static HTML, refreshed once in the browser.
+  const jobs = (await fetchPublicJobsSummary()) ?? PUBLIC_JOBS_FALLBACK;
   const latest = essays.slice(0, 4);
   const countFor = (tag: string) => essays.filter((e) => e.tags.includes(tag)).length;
 
@@ -124,6 +128,39 @@ export default function Home() {
               </p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section
+        className="mt-16 rounded-lg border border-accent/40 bg-zinc-900/40 p-6"
+        aria-labelledby="built"
+      >
+        <h2 id="built" className="font-mono text-xs uppercase tracking-wide text-zinc-400">
+          <span aria-hidden className="text-accent">/ </span>
+          something I built
+        </h2>
+        <p className="mt-3 text-lg font-medium text-zinc-100">
+          Public Jobs: public-sector jobs in the GTA and southern Ontario, in one search.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+          Cities, regions, hospitals, transit, colleges and agencies, read from 189
+          career sites four times a day. You still apply on the employer&apos;s site, it
+          just saves you the few dozen tabs.
+        </p>
+        <PublicJobsLive initial={jobs} />
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href="https://publicjobs.meshrahman.com/"
+            className="rounded bg-accent px-4 py-2 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90"
+          >
+            Find a job ↗
+          </a>
+          <Link
+            href="/essays/why-i-built-public-jobs/"
+            className="rounded border border-zinc-700 px-4 py-2 text-sm text-zinc-200 transition-colors hover:border-accent hover:text-accent"
+          >
+            Why I built it
+          </Link>
         </div>
       </section>
 
