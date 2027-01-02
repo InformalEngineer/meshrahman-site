@@ -68,16 +68,16 @@ export function TwoSiteDiagram() {
 
 export function HomelabDiagram() {
   const nodes = [
-    { name: "node 1 · M710q", ram: "24 GB" },
-    { name: "node 2 · M710q", ram: "24 GB" },
-    { name: "node 3 · M710q", ram: "20 GB" },
+    { name: "node 1 · M710q", ram: "32 GB" },
+    { name: "node 2 · M710q", ram: "32 GB" },
+    { name: "node 3 · M710q", ram: "24 GB" },
   ];
   return (
-    <Frame title="homelab, cluster build (2026)">
-      <Node title="the internet" tone="muted" />
-      <Arrow label="Cloudflare Tunnel, outbound only, zero open ports" />
+    <Frame title="homelab, as it runs (January 2027)">
+      <Node title="my phone, away from home" tone="muted" />
+      <Arrow label="Tailscale, the house apps are on the LAN and the tailnet only" />
       <div className="rounded border border-accent/70 bg-accent/5 p-3">
-        <p className="font-mono text-xs text-zinc-100">Proxmox cluster, 68 GB RAM total</p>
+        <p className="font-mono text-xs text-zinc-100">Proxmox cluster, 88 GB RAM total</p>
         <p className="mt-0.5 text-[11px] text-zinc-400">
           one Kubernetes (k3s) VM per node, config lives in Git and Flux applies it
         </p>
@@ -91,10 +91,10 @@ export function HomelabDiagram() {
         </p>
       </div>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
-        <Node title="QNAP NAS, 8 TB" detail="bulk storage" />
+        <Node title="QNAP NAS, 7.1 TB" detail="RAID 5 on three 4 TB disks since December, on a UPS" />
         <Node
           title="M720s, the old single box"
-          detail="i5-8500, 16 GB, 4 TB ZFS pool, 5 guests, gets wiped and rejoins as node 4"
+          detail="outside the cluster on purpose: the backup server, the ops box and the AI agent desktop"
           tone="muted"
         />
       </div>

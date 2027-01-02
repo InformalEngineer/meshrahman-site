@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 // share image, and the RSS link all vanish unless every page sets them again.
 // pageMeta() sets them together so no page ships half a share card.
 export const SITE = "https://meshrahman.com";
-export const HOME_TITLE = "Mesh Rahman, an engineer who writes down what actually works";
+export const HOME_TITLE = "Mesh Rahman, an engineer who builds things and writes down what they cost";
 export const HOME_DESCRIPTION =
-  "Toronto engineer Mesh Rahman builds electric bus depots at work and servers at home. Essays on money, homelab builds, and ADHD systems, with real numbers in them.";
+  "Toronto engineer Mesh Rahman builds a home server cluster, a free public-sector job board, and a voice assistant out of an old Echo, then writes down what each one actually cost. Project notes and essays with real numbers.";
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Mesh Rahman" };
 
 const rss = {
