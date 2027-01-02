@@ -20,14 +20,14 @@ const interests = [
   {
     label: "Homelab",
     glyph: "server",
-    note: "three used mini PCs in a Proxmox cluster, a NAS, and the 2am forum threads behind all of it",
+    note: "three used mini PCs in a cluster that runs the house, and the two nights a new UPS tried to take it down",
     href: "/projects/",
-    hint: "see the diagrams",
+    hint: "see the builds",
   },
   {
     label: "Money",
     glyph: "coin",
-    note: "my real budget, a mortgage I argue with, and the three months I sold on Amazon",
+    note: "a spreadsheet for every big decision, and the three months I sold on Amazon",
     href: "/essays/?tag=money",
     tag: "money",
   },
@@ -41,9 +41,34 @@ const interests = [
   {
     label: "Career",
     glyph: "tower",
-    note: "data centres, a subway extension, electric bus depots, and what meetings actually cost",
+    note: "data centres, a subway extension, transit infrastructure now, and what meetings actually cost",
     href: "/essays/?tag=career",
     tag: "career",
+  },
+];
+
+// Questions I actually had this year, with the short answer. Each one links
+// to the place with the long answer. Keep these real, newest first, four max.
+const lately = [
+  {
+    q: "Can an old Amazon Echo answer to my own server instead of Amazon's?",
+    a: "The 2021 Echo Show, yes. The 2017 one worked for about a day, then got very hot, crackled, and never started again.",
+    href: "/projects/#woodhouse",
+  },
+  {
+    q: "Why is there no one place to search public-sector jobs in Ontario?",
+    a: "Because 189 employers use about two dozen hiring systems. So I wrote a reader for each one.",
+    href: "/essays/why-i-built-public-jobs/",
+  },
+  {
+    q: "What happens to the cluster when the power just stops?",
+    a: "A brand new UPS answered that for me, twice in one evening. Nothing was lost, three volumes needed a rebuild.",
+    href: "/projects/#homelab",
+  },
+  {
+    q: "Is solar with a battery worth it here, or am I just annoyed at the flickers?",
+    a: "Still open. I am collecting the numbers before I spend $19,000 to $29,500 CAD on an answer.",
+    href: "/projects/#solar",
   },
 ];
 
@@ -67,15 +92,17 @@ export default async function Home() {
     <main className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
       <p className="font-mono text-sm text-accent">hi, I&apos;m Mesh · engineer in Toronto</p>
       <h1 className="mt-4 text-[2rem] font-semibold leading-[1.15] tracking-tight sm:text-5xl">
-        I build electric bus depots at work and servers at home, then I write
-        down what actually worked.
+        I build things so my house depends a little less on stuff I can&apos;t
+        see, then I write down what it actually cost.
         <span aria-hidden className="cursor-blink ml-1 font-mono text-accent">
           ▍
         </span>
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
-        Real numbers on money and home builds, from an ADHD brain that needs
-        everything in a spreadsheet. The parts that broke stay in.
+        Right now that is a server cluster at home, an Echo I unlocked so
+        it talks to that cluster, a free job board, and a 2011 Sequoia that
+        keeps finding new ways to teach me things. This site is where I keep
+        the notes (the parts that broke stay in).
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
@@ -129,6 +156,25 @@ export default async function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="mt-16" aria-labelledby="lately">
+        <h2 id="lately" className="font-mono text-xs uppercase tracking-wide text-zinc-400">
+          <span aria-hidden className="text-accent">/ </span>
+          questions I figured out lately
+        </h2>
+        <ul className="mt-2 divide-y divide-zinc-800/80">
+          {lately.map((item) => (
+            <li key={item.q}>
+              <Link href={item.href} className="group block py-4">
+                <p className="font-medium text-zinc-100 transition-colors group-hover:text-accent">
+                  {item.q}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-400">{item.a}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section

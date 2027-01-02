@@ -57,7 +57,7 @@ const personSchema = {
   image: `${SITE}/og.png`,
   jobTitle: "Infrastructure Program Manager",
   description:
-    "Toronto infrastructure program manager (P.Eng, PMP) building electric bus depots at work, and homelab servers, budgets, and a 2011 Toyota Sequoia at home.",
+    "Toronto engineer who builds things so his house depends less on things he can't see: a home server cluster, a voice assistant on an unlocked Echo, a free public-sector job board, and a 2011 Toyota Sequoia. Infrastructure program manager by day.",
   homeLocation: { "@type": "Place", name: "Toronto, Ontario, Canada" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "McMaster University" },
   knowsAbout: [

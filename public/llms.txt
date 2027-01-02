@@ -1,11 +1,12 @@
 # Mesh Rahman
 
-> Personal site of Mesh (Meshael) Rahman: a Toronto-based engineer (P.Eng) and
-> project manager (PMP) who builds things (homelab servers, spreadsheets, a
-> truck, electric bus depots at the day job, and data centres and a subway
-> extension before that) and writes down
-> what actually works, with real numbers. ADHD systems, money, career, and
-> experiments, written in plain first person.
+> Personal site of Mesh (Meshael) Rahman: a Toronto-based engineer who builds
+> things so his house depends less on things he can't see (a home server
+> cluster, a voice assistant on an unlocked Amazon Echo, a free job board for
+> Ontario public-sector jobs, a 2011 Toyota Sequoia) and writes down what each
+> one actually cost. Infrastructure program manager by day, with data centres
+> and a subway extension before that. Essays and project notes in plain first
+> person, with real numbers.
 
 The technical procedures (guides, lab notes, parts kits) live on the sibling
 site: https://informalengineer.com

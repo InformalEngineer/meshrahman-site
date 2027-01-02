@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMeta({
   path: "/about/",
   title: "About",
   description:
-    "Mesh Rahman is a Toronto infrastructure program manager (P.Eng, PMP) building electric bus depots. He started on YouTube at 14, worked on data centres and a subway extension, and writes down the real numbers.",
+    "Mesh Rahman is a Toronto engineer who started on YouTube at 14, worked on data centres and a subway extension, runs transit infrastructure projects now, and builds a lot of things at home, then writes down the real numbers.",
 });
 
 // Chapter structure is hard-coded on purpose (01-PRD §6, §10): Minecraft
@@ -42,7 +42,7 @@ const chapters = [
     id: "now",
     kicker: "chapter five",
     title: "Now",
-    body: `A wife who is always the most accurate reviewer in the room, a new kid, and exactly two places on the internet. This site has the stories. Informal Engineer has the procedures, the parts lists, and the weekly lab notes. I have started a lot of brands since PixelizedChaos, and keeping it to two is the hardest engineering problem on this page.`,
+    body: `Most of what I build now comes from one question, which is how much of my day depends on something I can't see or fix. The cloud, the grid, the subscriptions that renew themselves in the background. I don't want to live in a bunker, I just like knowing that if one of those goes away the house keeps working, and that I understand why. So there's a server cluster at home, an Echo that answers to it instead of Amazon, a free job board, and a lot of spreadsheets. This site has the stories and Informal Engineer has the procedures. I have started a lot of brands since PixelizedChaos, and keeping it to two is the hardest engineering problem on this page.`,
   },
 ];
 
