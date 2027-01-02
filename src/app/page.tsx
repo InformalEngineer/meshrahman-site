@@ -20,7 +20,7 @@ const interests = [
   {
     label: "Homelab",
     glyph: "server",
-    note: "three used mini PCs in a cluster that runs the house, and the two nights a new UPS tried to take it down",
+    note: "three used mini PCs in a cluster that runs the house, and the evening a brand new UPS cut its power twice",
     href: "/projects/",
     hint: "see the builds",
   },
